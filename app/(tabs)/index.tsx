@@ -1,14 +1,33 @@
-import { StyleSheet } from 'react-native';
-
-import EditScreenInfo from '@/components/EditScreenInfo';
-import { Text, View } from '@/components/Themed';
+import { StyleSheet, ScrollView, View } from 'react-native';
+import Navbar from '@/components/Navbar';
+import ChurchHero from '@/components/ChurchHero';
+import BirthdayBanner from '@/components/BirthdayBanner';
+import QuickActions from '@/components/QuickActions';
+import DailyDevotional from '@/components/DailyDevotional';
+import ServiceTimes from '@/components/ServiceTimes';
+import SermonLibrary from '@/components/SermonLibrary';
+import Announcements from '@/components/Announcements';
+import GroupGrid from '@/components/GroupGrid';
+import SocialLinks from '@/components/SocialLinks';
+import StaffSection from '@/components/StaffSection';
 
 export default function TabOneScreen() {
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Tab One</Text>
-      <View style={styles.separator} lightColor="#eee" darkColor="rgba(255,255,255,0.1)" />
-      <EditScreenInfo path="app/(tabs)/index.tsx" />
+      <Navbar />
+      <ScrollView showsVerticalScrollIndicator={false}>
+        <ChurchHero />
+        <BirthdayBanner />
+        <QuickActions />
+        <DailyDevotional />
+        <ServiceTimes />
+        <SermonLibrary />
+        <Announcements />
+        <GroupGrid />
+        <StaffSection />
+        <SocialLinks />
+        <View style={styles.footerSpacer} />
+      </ScrollView>
     </View>
   );
 }
@@ -16,16 +35,9 @@ export default function TabOneScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: '#fff',
   },
-  title: {
-    fontSize: 20,
-    fontWeight: 'bold',
-  },
-  separator: {
-    marginVertical: 30,
-    height: 1,
-    width: '80%',
-  },
+  footerSpacer: {
+    height: 100,
+  }
 });
